@@ -16,7 +16,7 @@ export default function ScrollProgress() {
       style={{
         scaleX,
         background:
-          "linear-gradient(90deg, #3b82f6, #8b5cf6, #06b6d4)",
+          "linear-gradient(90deg, #ff3535, #3c97ff)",
       }}
     />
   );

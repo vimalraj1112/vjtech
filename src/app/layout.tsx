@@ -1,16 +1,27 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
+import { Anton, Signika, JetBrains_Mono, Mrs_Saint_Delafield } from "next/font/google";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
+// Display headings (tall, condensed)
+const anton = Anton({
   subsets: ["latin"],
-  variable: "--font-space-grotesk",
+  weight: "400",
+  variable: "--font-anton",
   display: "swap",
 });
 
-const inter = Inter({
+// Handwritten accent (hero poster)
+const script = Mrs_Saint_Delafield({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: "400",
+  variable: "--font-script",
+  display: "swap",
+});
+
+// Body text
+const signika = Signika({
+  subsets: ["latin"],
+  variable: "--font-signika",
   display: "swap",
 });
 
@@ -66,14 +77,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`${anton.variable} ${signika.variable} ${jetbrainsMono.variable} ${script.variable}`}
     >
-      <body className="min-h-screen bg-[#050505] text-white font-sans antialiased">
+      <body className="min-h-screen bg-[#0a0a0a] text-[#f2f2f2] font-sans antialiased">
         <div className="noise-overlay" />
-        <div className="grid-bg" />
-        <div className="gradient-orb gradient-orb-1" />
-        <div className="gradient-orb gradient-orb-2" />
-        <div className="gradient-orb gradient-orb-3" />
         {children}
       </body>
     </html>

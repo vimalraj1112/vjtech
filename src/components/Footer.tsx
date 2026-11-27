@@ -1,104 +1,80 @@
 "use client";
 
-import { MessageCircle, Heart } from "lucide-react";
+import { MessageCircle, ArrowUp } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "./SocialIcons";
+import { navLinks } from "./Navbar";
 import { scrollToSection, getWhatsAppUrl } from "@/lib/utils";
-
-const navLinks = [
-  { label: "Home", id: "home" },
-  { label: "About", id: "about" },
-  { label: "Experience", id: "experience" },
-  { label: "Projects", id: "projects" },
-  { label: "Skills", id: "skills" },
-  { label: "Contact", id: "contact" },
-];
 
 export default function Footer() {
   return (
-    <footer className="relative border-t border-white/[0.06] py-12">
+    <footer className="relative border-t border-white/[0.06] pt-20 pb-10 overflow-hidden">
       <div className="max-w-6xl mx-auto px-6">
-        <div className="grid md:grid-cols-3 gap-10 mb-10">
-          {/* Brand */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-10 mb-16">
           <div>
+            <p className="text-xs uppercase tracking-[0.35em] text-[#ff3535] mb-4">Got a project?</p>
             <button
-              onClick={() => scrollToSection("home")}
-              className="text-xl font-bold tracking-tight cursor-pointer mb-3 block"
-              style={{ fontFamily: "var(--font-space-grotesk)" }}
+              onClick={() => scrollToSection("contact")}
+              className="font-display uppercase text-5xl md:text-7xl leading-[0.95] text-left cursor-pointer group"
             >
-              <span className="gradient-text">VjTech</span>
+              Let&apos;s build <br />
+              <span className="text-stroke group-hover:text-[#ff3535] group-hover:[-webkit-text-stroke-color:#ff3535] transition-colors">
+                something great.
+              </span>
             </button>
-            <p className="text-sm text-muted leading-relaxed max-w-xs">
-              Software Developer building modern digital experiences.
-            </p>
           </div>
 
-          {/* Navigation */}
-          <div>
-            <h4 className="text-xs text-muted uppercase tracking-wider mb-4 font-semibold">
-              Navigation
-            </h4>
-            <div className="grid grid-cols-2 gap-2">
-              {navLinks.map((link) => (
-                <button
-                  key={link.id}
-                  onClick={() => scrollToSection(link.id)}
-                  className="text-sm text-muted hover:text-white transition-colors text-left cursor-pointer"
-                >
-                  {link.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Social */}
-          <div>
-            <h4 className="text-xs text-muted uppercase tracking-wider mb-4 font-semibold">
-              Connect
-            </h4>
-            <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3">
+            {[
+              { href: "https://github.com/vimalraj1112", label: "GitHub", icon: <GithubIcon className="w-4 h-4" /> },
+              { href: "https://linkedin.com", label: "LinkedIn", icon: <LinkedinIcon className="w-4 h-4" /> },
+              { href: getWhatsAppUrl(), label: "WhatsApp", icon: <MessageCircle className="w-4 h-4" /> },
+            ].map((s) => (
               <a
-                href="https://github.com/vimalraj1112"
+                key={s.label}
+                href={s.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2.5 rounded-lg border border-white/[0.06] text-muted hover:text-white hover:border-white/[0.12] hover:bg-white/[0.04] transition-all duration-300"
-                aria-label="GitHub"
+                aria-label={s.label}
+                className="p-3 rounded-full border border-white/15 text-[#f2f2f2]/70 hover:text-white hover:border-[#ff3535] hover:bg-[#ff3535] transition-colors"
               >
-                <GithubIcon className="w-4 h-4" />
+                {s.icon}
               </a>
-              <a
-                href="https://linkedin.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2.5 rounded-lg border border-white/[0.06] text-muted hover:text-white hover:border-white/[0.12] hover:bg-white/[0.04] transition-all duration-300"
-                aria-label="LinkedIn"
-              >
-                <LinkedinIcon className="w-4 h-4" />
-              </a>
-              <a
-                href={getWhatsAppUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2.5 rounded-lg border border-white/[0.06] text-muted hover:text-emerald-400 hover:border-emerald-400/20 hover:bg-emerald-400/[0.04] transition-all duration-300"
-                aria-label="WhatsApp"
-              >
-                <MessageCircle className="w-4 h-4" />
-              </a>
-            </div>
+            ))}
           </div>
         </div>
 
-        {/* Bottom */}
+        <div className="flex flex-wrap gap-x-6 gap-y-2 mb-10">
+          {navLinks.map((link) => (
+            <button
+              key={link.id}
+              onClick={() => scrollToSection(link.id)}
+              className="text-sm uppercase tracking-[0.15em] text-muted hover:text-white transition-colors cursor-pointer"
+            >
+              {link.label}
+            </button>
+          ))}
+        </div>
+
         <div className="pt-8 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-muted flex items-center gap-1.5">
-            Designed & Built by Vimal with{" "}
-            <Heart className="w-3 h-3 text-red-400 fill-red-400" />
+          <p className="text-xs text-muted">
+            © {new Date().getFullYear()} Vimal · Designed &amp; built with Next.js
           </p>
-          <p className="text-xs text-muted flex items-center gap-1.5">
-            © {new Date().getFullYear()} Vimal. Built with{" "}
-            <span className="font-semibold text-white">Next.js</span>
-          </p>
+          <button
+            onClick={() => scrollToSection("home")}
+            className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-muted hover:text-[#ff3535] transition-colors cursor-pointer"
+          >
+            Back to top <ArrowUp className="w-3.5 h-3.5" />
+          </button>
         </div>
       </div>
+
+      {/* Giant name watermark */}
+      <p
+        className="pointer-events-none select-none font-display uppercase text-[24vw] leading-none text-center text-white/[0.03] mt-10 -mb-[6vw]"
+        aria-hidden="true"
+      >
+        Vimal
+      </p>
     </footer>
   );
 }

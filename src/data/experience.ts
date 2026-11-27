@@ -3,8 +3,12 @@ export interface ExperienceItem {
   company: string;
   location: string;
   period: string;
+  /** Short paragraph shown on the ID card */
+  summary: string;
   description: string[];
   technologies: string[];
+  logo?: string;
+  website?: string;
 }
 
 export const experiences: ExperienceItem[] = [
@@ -12,7 +16,9 @@ export const experiences: ExperienceItem[] = [
     role: "Software Developer",
     company: "SuperLink IT Services",
     location: "Bengaluru",
-    period: "Dec 2024 — Present",
+    period: "Jun 2026 — Present",
+    summary:
+      "Building and maintaining real-world web applications, REST APIs and CRM-based business platforms — integrating frontends with backend services and shipping database-driven modules for client projects.",
     description: [
       "Develop and maintain real-world web application features.",
       "Build backend modules and REST APIs.",
@@ -31,5 +37,7 @@ export const experiences: ExperienceItem[] = [
       "PostgreSQL",
       "REST APIs",
     ],
+    logo: "/images/superlink-logo.png",
+    website: "https://superlinkit.com/",
   },
 ];

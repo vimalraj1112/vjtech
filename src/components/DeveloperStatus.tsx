@@ -32,7 +32,7 @@ export default function DeveloperStatus() {
   return (
     <section className="py-24 md:py-32 relative">
       <div className="max-w-3xl mx-auto px-6">
-        <SectionHeading title="Developer Status" />
+        <SectionHeading title="Dev" outline="Status" />
 
         <motion.div
           className="glass rounded-2xl p-8 md:p-10"

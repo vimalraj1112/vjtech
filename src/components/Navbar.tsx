@@ -2,14 +2,15 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Download } from "lucide-react";
 import { scrollToSection } from "@/lib/utils";
 
-const navLinks = [
+export const navLinks = [
   { label: "Home", id: "home" },
   { label: "About", id: "about" },
   { label: "Experience", id: "experience" },
-  { label: "Projects", id: "projects" },
+  { label: "Education", id: "education" },
+  { label: "Works", id: "projects" },
   { label: "Skills", id: "skills" },
   { label: "Contact", id: "contact" },
 ];
@@ -22,22 +23,16 @@ export default function Navbar() {
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 50);
-
-      // Track active section
       const sections = navLinks.map((l) => l.id);
       for (let i = sections.length - 1; i >= 0; i--) {
         const el = document.getElementById(sections[i]);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top <= 150) {
-            setActive(sections[i]);
-            break;
-          }
+        if (el && el.getBoundingClientRect().top <= 150) {
+          setActive(sections[i]);
+          break;
         }
       }
     };
-
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -49,111 +44,101 @@ export default function Navbar() {
   return (
     <>
       <motion.nav
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.6, delay: 2.2, ease: [0.22, 1, 0.36, 1] }}
-        className={`fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-5xl rounded-2xl transition-all duration-500 ${
-          scrolled
-            ? "glass shadow-lg shadow-black/20"
-            : "bg-transparent"
+        initial={{ y: -100, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.6, delay: 2.4, ease: [0.22, 1, 0.36, 1] }}
+        className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
+          scrolled ? "bg-[#0a0a0a]/80 backdrop-blur-md border-b border-white/[0.06]" : "bg-transparent"
         }`}
       >
-        <div className="flex items-center justify-between px-6 py-3">
+        <div className="max-w-7xl mx-auto flex items-center justify-between px-6 md:px-10 h-16 md:h-20">
           {/* Logo */}
           <button
             onClick={() => handleNav("home")}
-            className="text-xl font-bold tracking-tight cursor-pointer"
-            style={{ fontFamily: "var(--font-space-grotesk)" }}
+            className="font-display text-2xl tracking-wide cursor-pointer"
+            aria-label="Go to top"
           >
-            <span className="gradient-text">VjTech</span>
+            VIMAL<span className="text-[#ff3535]">.</span>
           </button>
 
-          {/* Desktop Links */}
-          <div className="hidden md:flex items-center gap-1">
+          {/* Desktop links */}
+          <div className="hidden lg:flex items-center gap-1">
             {navLinks.map((link) => (
               <button
                 key={link.id}
                 onClick={() => handleNav(link.id)}
-                className={`relative px-3 py-2 text-sm font-medium transition-colors cursor-pointer ${
-                  active === link.id ? "text-white" : "text-muted hover:text-white"
+                className={`relative px-3 py-2 text-sm uppercase tracking-[0.15em] transition-colors cursor-pointer ${
+                  active === link.id ? "text-white" : "text-[#f2f2f2]/55 hover:text-white"
                 }`}
               >
                 {link.label}
                 {active === link.id && (
-                  <motion.div
+                  <motion.span
                     layoutId="nav-indicator"
-                    className="absolute bottom-0 left-3 right-3 h-[2px] rounded-full"
-                    style={{
-                      background:
-                        "linear-gradient(90deg, #3b82f6, #8b5cf6)",
-                    }}
-                    transition={{
-                      type: "spring",
-                      stiffness: 350,
-                      damping: 30,
-                    }}
+                    className="absolute -bottom-0.5 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-[#ff3535]"
+                    transition={{ type: "spring", stiffness: 350, damping: 30 }}
                   />
                 )}
               </button>
             ))}
           </div>
 
-          {/* CTA */}
-          <button
-            onClick={() => handleNav("contact")}
-            className="hidden md:block px-5 py-2 text-sm font-semibold rounded-xl cursor-pointer transition-all duration-300 hover:shadow-lg hover:shadow-violet-500/20"
-            style={{
-              background: "linear-gradient(135deg, #3b82f6, #8b5cf6)",
-            }}
+          {/* Resume */}
+          <a
+            href="/resume.pdf"
+            download
+            className="hidden lg:inline-flex items-center gap-2 px-5 py-2 rounded-full border border-white/20 text-sm font-semibold hover:bg-[#ff3535] hover:border-[#ff3535] transition-colors duration-300"
           >
-            Let&apos;s Talk
-          </button>
+            <Download className="w-4 h-4" />
+            Resume
+          </a>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile toggle */}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="md:hidden text-white p-2 cursor-pointer"
+            className="lg:hidden text-white p-2 cursor-pointer"
             aria-label="Toggle menu"
+            aria-expanded={mobileOpen}
           >
-            {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+            {mobileOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
       </motion.nav>
 
-      {/* Mobile Menu */}
+      {/* Mobile full-screen menu */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.2 }}
-            className="fixed top-[72px] left-4 right-4 z-50 glass rounded-2xl p-6 md:hidden"
+            initial={{ clipPath: "inset(0 0 100% 0)" }}
+            animate={{ clipPath: "inset(0 0 0% 0)" }}
+            exit={{ clipPath: "inset(0 0 100% 0)" }}
+            transition={{ duration: 0.5, ease: [0.76, 0, 0.24, 1] }}
+            className="fixed inset-0 z-40 bg-[#0a0a0a] lg:hidden flex flex-col justify-center px-8"
           >
-            <div className="flex flex-col gap-1">
-              {navLinks.map((link) => (
-                <button
+            <div className="flex flex-col gap-2">
+              {navLinks.map((link, i) => (
+                <motion.button
                   key={link.id}
                   onClick={() => handleNav(link.id)}
-                  className={`text-left px-4 py-3 rounded-xl text-sm font-medium transition-colors cursor-pointer ${
-                    active === link.id
-                      ? "text-white bg-white/[0.06]"
-                      : "text-muted hover:text-white hover:bg-white/[0.03]"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.15 + i * 0.05 }}
+                  className={`text-left font-display uppercase text-5xl cursor-pointer ${
+                    active === link.id ? "text-[#ff3535]" : "text-stroke"
                   }`}
                 >
                   {link.label}
-                </button>
+                </motion.button>
               ))}
-              <button
-                onClick={() => handleNav("contact")}
-                className="mt-2 px-4 py-3 text-sm font-semibold rounded-xl cursor-pointer text-white"
-                style={{
-                  background: "linear-gradient(135deg, #3b82f6, #8b5cf6)",
-                }}
-              >
-                Let&apos;s Talk
-              </button>
             </div>
+            <a
+              href="/resume.pdf"
+              download
+              className="mt-10 inline-flex w-fit items-center gap-2 px-6 py-3 rounded-full bg-[#ff3535] text-sm font-semibold"
+            >
+              <Download className="w-4 h-4" />
+              Download Resume
+            </a>
           </motion.div>
         )}
       </AnimatePresence>

@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-background: #050505;
-  --color-foreground: #ffffff;
-  --color-card: #101216;
-  --color-card-hover: #12151a;
-  --color-border: #1e2028;
-  --color-muted: #9ca3af;
-  --color-accent-blue: #3b82f6;
-  --color-accent-cyan: #06b6d4;
-  --color-accent-violet: #8b5cf6;
-  --font-sans: var(--font-inter);
-  --font-heading: var(--font-space-grotesk);
+  --color-background: #0a0a0a;
+  --color-foreground: #f2f2f2;
+  --color-card: #121212;
+  --color-card-hover: #181818;
+  --color-border: #262626;
+  --color-muted: #a3a3a3;
+  --color-accent-red: #ff3535;
+  --color-accent-blue: #3c97ff;
+  --font-sans: var(--font-signika);
+  --font-display: var(--font-anton);
+  --font-heading: var(--font-anton);
   --font-mono: var(--font-jetbrains-mono);
 }
 
@@ -20,19 +20,18 @@
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #050505;
+  background: #0a0a0a;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1e2028;
+  background: #2a2a2a;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #3b82f6;
+  background: #ff3535;
 }
 
-/* Selection */
 ::selection {
-  background: rgba(139, 92, 246, 0.3);
+  background: rgba(255, 53, 53, 0.35);
   color: #fff;
 }
 
@@ -41,101 +40,127 @@ html {
 }
 
 body {
-  background: #050505;
-  color: #ffffff;
+  background: #0a0a0a;
+  color: #f2f2f2;
   overflow-x: hidden;
 }
 
-/* Noise texture overlay */
+/* Display font helper */
+.font-display {
+  font-family: var(--font-anton), "Impact", sans-serif;
+  letter-spacing: 0.01em;
+}
+
+/* Outlined text (hollow letters) */
+.text-stroke {
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.85);
+  color: transparent;
+}
+.text-stroke-red {
+  -webkit-text-stroke: 1.5px #ff3535;
+  color: transparent;
+}
+
+/* Subtle film-grain overlay */
 .noise-overlay {
   position: fixed;
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  opacity: 0.03;
+  opacity: 0.035;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
   background-repeat: repeat;
   background-size: 256px 256px;
 }
 
-/* Grid background */
-.grid-bg {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-  background-size: 60px 60px;
-  mask-image: radial-gradient(ellipse at 50% 50%, black 30%, transparent 70%);
-}
-
-/* Gradient orbs */
-.gradient-orb {
-  position: fixed;
-  border-radius: 50%;
-  filter: blur(100px);
-  pointer-events: none;
-  z-index: 0;
-}
-
-.gradient-orb-1 {
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(circle, rgba(59, 130, 246, 0.08), transparent 70%);
-  top: -200px;
-  right: -100px;
-  animation: float-orb 20s ease-in-out infinite;
-}
-
-.gradient-orb-2 {
-  width: 500px;
-  height: 500px;
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.06), transparent 70%);
-  bottom: -150px;
-  left: -100px;
-  animation: float-orb 25s ease-in-out infinite reverse;
-}
-
-.gradient-orb-3 {
-  width: 400px;
-  height: 400px;
-  background: radial-gradient(circle, rgba(6, 182, 212, 0.05), transparent 70%);
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  animation: float-orb 18s ease-in-out infinite;
-}
-
-@keyframes float-orb {
-  0%, 100% { transform: translate(0, 0); }
-  25% { transform: translate(30px, -40px); }
-  50% { transform: translate(-20px, 20px); }
-  75% { transform: translate(40px, 30px); }
-}
-
-/* Gradient text */
+/* Red + blue accent text */
 .gradient-text {
-  background: linear-gradient(135deg, #3b82f6, #8b5cf6, #06b6d4);
+  background: linear-gradient(90deg, #ff3535, #ff7a59 45%, #3c97ff);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-/* Glass effect */
+/* Glass card */
 .glass {
-  background: rgba(16, 18, 22, 0.6);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(18, 18, 18, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
 }
 
 .glass-light {
-  background: rgba(16, 18, 22, 0.4);
+  background: rgba(18, 18, 18, 0.45);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* ── Spinning red/blue ring button ──
+   Usage: <a class="ring-btn"><span class="ring-btn-bg" /><span class="ring-btn-inner">Label</span></a> */
+.ring-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  border-radius: 9999px;
+  overflow: hidden;
+  isolation: isolate;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.ring-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px -10px rgba(255, 53, 53, 0.5);
+}
+.ring-btn-bg {
+  position: absolute;
+  inset: -150%;
+  z-index: -1;
+  background: conic-gradient(#ff3535 0 50%, #3c97ff 50% 100%);
+  animation: ring-rotate 3s linear infinite;
+}
+.ring-btn-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.6rem;
+  border-radius: 9999px;
+  background: #0a0a0a;
+  color: #f2f2f2;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  transition: background 0.3s ease;
+}
+.ring-btn:hover .ring-btn-inner {
+  background: #141414;
+}
+
+@keyframes ring-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Lanyard swing for ID cards */
+@keyframes id-swing {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+.id-swing {
+  transform-origin: top center;
+  animation: id-swing 5s ease-in-out infinite;
+}
+
+/* Marquee */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 30s linear infinite;
 }
 
 /* Reduced motion */
@@ -147,8 +172,5 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
-  }
-  .gradient-orb {
-    animation: none !important;
   }
 }

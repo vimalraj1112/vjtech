@@ -32,13 +32,14 @@ export default function DeveloperTerminal() {
     <section className="py-24 md:py-32 relative">
       <div className="max-w-3xl mx-auto px-6">
         <SectionHeading
-          title="Developer Terminal"
+          title="Dev"
+          outline="Terminal"
           subtitle="Quick snapshot in terminal format."
         />
 
         <motion.div
           ref={ref}
-          className="rounded-2xl border border-white/[0.06] bg-[#0A0C10] overflow-hidden"
+          className="rounded-2xl border border-white/[0.06] bg-[#0d0d0d] overflow-hidden"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -64,9 +65,9 @@ export default function DeveloperTerminal() {
                 }`}
               >
                 <div className="flex items-center gap-2">
-                  <span className="text-violet-400">vimal@portfolio</span>
+                  <span className="text-[#ff3535]">vimal@portfolio</span>
                   <span className="text-muted">:</span>
-                  <span className="text-blue-400">~</span>
+                  <span className="text-[#3c97ff]">~</span>
                   <span className="text-muted">$</span>
                   <span className="text-white">{item.cmd}</span>
                 </div>
@@ -82,9 +83,9 @@ export default function DeveloperTerminal() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
               >
-                <span className="text-violet-400">vimal@portfolio</span>
+                <span className="text-[#ff3535]">vimal@portfolio</span>
                 <span className="text-muted">:</span>
-                <span className="text-blue-400">~</span>
+                <span className="text-[#3c97ff]">~</span>
                 <span className="text-muted">$</span>
                 <span className="inline-block w-2 h-4 bg-white/80 animate-pulse" />
               </motion.div>

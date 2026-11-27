@@ -99,7 +99,7 @@ export default function ContactForm() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="John Doe"
-            className="w-full px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.06] text-sm text-white placeholder:text-muted/50 focus:outline-none focus:border-violet-500/40 focus:bg-white/[0.06] transition-colors"
+            className="w-full px-4 py-2.5 rounded-xl bg-[#0a0a0a] border border-white/10 text-sm text-white placeholder:text-muted/50 focus:outline-none focus:border-[#ff3535] focus:ring-2 focus:ring-[#ff3535]/20 transition-colors"
           />
         </div>
         <div>
@@ -112,7 +112,7 @@ export default function ContactForm() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@example.com"
-            className="w-full px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.06] text-sm text-white placeholder:text-muted/50 focus:outline-none focus:border-violet-500/40 focus:bg-white/[0.06] transition-colors"
+            className="w-full px-4 py-2.5 rounded-xl bg-[#0a0a0a] border border-white/10 text-sm text-white placeholder:text-muted/50 focus:outline-none focus:border-[#ff3535] focus:ring-2 focus:ring-[#ff3535]/20 transition-colors"
           />
         </div>
       </div>
@@ -128,7 +128,7 @@ export default function ContactForm() {
           value={subject}
           onChange={(e) => setSubject(e.target.value)}
           placeholder="Project inquiry, job opportunity, collaboration…"
-          className="w-full px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.06] text-sm text-white placeholder:text-muted/50 focus:outline-none focus:border-violet-500/40 focus:bg-white/[0.06] transition-colors"
+          className="w-full px-4 py-2.5 rounded-xl bg-[#0a0a0a] border border-white/10 text-sm text-white placeholder:text-muted/50 focus:outline-none focus:border-[#ff3535] focus:ring-2 focus:ring-[#ff3535]/20 transition-colors"
         />
       </div>
 
@@ -143,7 +143,7 @@ export default function ContactForm() {
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Tell me about your project or opportunity…"
-          className="w-full px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.06] text-sm text-white placeholder:text-muted/50 focus:outline-none focus:border-violet-500/40 focus:bg-white/[0.06] transition-colors resize-none"
+          className="w-full px-4 py-2.5 rounded-xl bg-[#0a0a0a] border border-white/10 text-sm text-white placeholder:text-muted/50 focus:outline-none focus:border-[#ff3535] focus:ring-2 focus:ring-[#ff3535]/20 transition-colors resize-none"
         />
       </div>
 
@@ -152,8 +152,7 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={state.status === "sending"}
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-white transition-all duration-300 hover:shadow-lg hover:shadow-violet-500/20 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
-          style={{ background: "linear-gradient(135deg, #3b82f6, #8b5cf6)" }}
+          className="inline-flex items-center gap-2 px-7 py-3 rounded-full text-sm font-semibold text-white bg-[#ff3535] hover:bg-[#e62e2e] transition-colors duration-300 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
         >
           {state.status === "sending" ? (
             <>

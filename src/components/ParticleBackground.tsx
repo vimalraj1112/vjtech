@@ -68,7 +68,7 @@ export default function ParticleBackground() {
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(139, 92, 246, ${p.opacity})`;
+        ctx.fillStyle = `rgba(255, 53, 53, ${p.opacity})`;
         ctx.fill();
       });
 
@@ -83,7 +83,7 @@ export default function ParticleBackground() {
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `rgba(139, 92, 246, ${0.05 * (1 - dist / 150)})`;
+            ctx.strokeStyle = `rgba(255, 53, 53, ${0.05 * (1 - dist / 150)})`;
             ctx.lineWidth = 0.5;
             ctx.stroke();
           }
@@ -100,7 +100,7 @@ export default function ParticleBackground() {
           mouseY,
           200
         );
-        gradient.addColorStop(0, "rgba(59, 130, 246, 0.03)");
+        gradient.addColorStop(0, "rgba(60, 151, 255, 0.03)");
         gradient.addColorStop(1, "transparent");
         ctx.fillStyle = gradient;
         ctx.fillRect(0, 0, canvas.width, canvas.height);

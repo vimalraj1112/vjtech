@@ -13,6 +13,25 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: "sosial",
+    title: "SOSIAL",
+    category: "Client Project · Digital Marketing & Production Studio",
+    description:
+      "A conversion-focused agency website for SOSIAL, a creative studio offering social media marketing, ads, branding, websites and video production — built to turn visitors into WhatsApp conversations and booked intro calls.",
+    image: "/images/sosial.png",
+    technologies: ["Next.js", "React", "Tailwind CSS"],
+    features: [
+      "Bold animated hero with typing headline",
+      "Service tiles that open pre-filled WhatsApp chats",
+      "Free 30-min intro call booking calendar",
+      "Project enquiry form & FAQ section",
+      "\"Ask an AI\" independent review buttons",
+      "Tools marquee & step-by-step process",
+    ],
+    live: "https://sosial-ruddy.vercel.app/",
+    flagship: true,
+  },
+  {
     id: "vchatie",
     title: "VChaTie",
     category: "Real-Time Communication Platform",
@@ -45,7 +64,7 @@ export const projects: Project[] = [
     category: "ISP Operations & Billing Platform",
     description:
       "An enterprise CRM for internet service providers — managing customers, feasibility, provisioning, billing, support tickets and day-to-day operational workflows in one place.",
-    image: "/images/vj-doc.png",
+    image: "/images/isp-crm.png",
     technologies: [
       "React",
       "TypeScript",
@@ -64,6 +83,7 @@ export const projects: Project[] = [
       "Role-based access control",
       "Dashboards & audit logs",
     ],
+    live: "https://isp-crm-sl.vercel.app/",
     flagship: true,
   },
   {

@@ -1,155 +1,112 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { MessageCircle, ExternalLink, Mail } from "lucide-react";
+import { MessageCircle, Mail, Share2, ArrowUpRight } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "./SocialIcons";
 import SectionHeading from "./SectionHeading";
-import SpotlightCard from "./SpotlightCard";
-import MagneticButton from "./MagneticButton";
 import ContactForm from "./ContactForm";
+import RingButton from "./RingButton";
 import { getWhatsAppUrl } from "@/lib/utils";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
 
+const EMAIL = "vimalraj07145@gmail.com";
+
 export default function Contact() {
   return (
-    <section id="contact" className="py-24 md:py-32 relative">
-      <div className="max-w-4xl mx-auto px-6">
+    <section id="contact" className="py-24 md:py-36 relative">
+      <div className="max-w-6xl mx-auto px-6">
         <SectionHeading
-          title="Let's Build Something Great."
-          subtitle="Have an opportunity, project idea or just want to talk about software? Feel free to reach out."
+          label="06 — Contact"
+          title="Let's"
+          outline="Connect"
+          subtitle="Have an opportunity, a project idea or just want to talk software? Reach out."
         />
 
         <motion.div
-          className="space-y-6 mb-8"
+          className="grid lg:grid-cols-[1.4fr_1fr] gap-6"
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true }}
+          viewport={{ once: true, margin: "-60px" }}
         >
-          {/* Email Form */}
-          <motion.div variants={fadeInUp}>
-            <SpotlightCard className="p-8 h-full group" spotlightColor="rgba(139, 92, 246, 0.06)">
-              <div className="flex items-center gap-3 mb-1">
-                <div className="p-2.5 rounded-xl bg-violet-500/10 border border-violet-500/20 group-hover:border-violet-500/40 transition-colors">
-                  <Mail className="w-5 h-5 text-violet-400" />
-                </div>
-                <h3
-                  className="text-lg font-bold"
-                  style={{ fontFamily: "var(--font-space-grotesk)" }}
-                >
-                  Send Me an Email
-                </h3>
-              </div>
-              <p className="text-muted text-sm mb-6">
-                Fill in the form and I&apos;ll reply at{" "}
-                <span className="text-white font-mono">vimalraj07145@gmail.com</span>
-              </p>
-              <ContactForm />
-            </SpotlightCard>
+          {/* E-mail */}
+          <motion.div
+            variants={fadeInUp}
+            className="rounded-3xl border border-white/[0.08] bg-[#121212] p-7 md:p-10"
+          >
+            <div className="flex items-center gap-3 mb-2">
+              <Mail className="w-5 h-5 text-[#ff3535]" />
+              <h3 className="font-display uppercase text-3xl">E-mail</h3>
+            </div>
+            <p className="text-muted text-sm mb-8">
+              Send me a message using the form and I&apos;ll get back to you at{" "}
+              <a href={`mailto:${EMAIL}`} className="text-[#f2f2f2] underline decoration-[#ff3535] underline-offset-4">
+                {EMAIL}
+              </a>
+              .
+            </p>
+            <ContactForm />
           </motion.div>
 
-          {/* WhatsApp + Social */}
-          <div className="grid md:grid-cols-2 gap-6">
-            {/* WhatsApp Card */}
-            <motion.div variants={fadeInUp}>
-              <SpotlightCard className="p-8 h-full group" spotlightColor="rgba(34, 197, 94, 0.06)">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 group-hover:border-emerald-500/40 transition-colors">
-                    <MessageCircle className="w-5 h-5 text-emerald-400" />
-                  </div>
-                  <h3
-                    className="text-lg font-bold"
-                    style={{ fontFamily: "var(--font-space-grotesk)" }}
-                  >
-                    WhatsApp
-                  </h3>
-                </div>
-
-                <p className="text-muted text-sm mb-2">
-                  Let&apos;s chat directly
-                </p>
-                <p className="text-white font-mono text-sm mb-6">
-                  +91 90809 49422
-                </p>
-
-                <MagneticButton
-                  href={getWhatsAppUrl()}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-white transition-all duration-300 hover:shadow-lg hover:shadow-emerald-500/20 cursor-pointer bg-gradient-to-r from-emerald-500 to-green-600"
-                >
+          <div className="grid gap-6">
+            {/* Direct message */}
+            <motion.div
+              variants={fadeInUp}
+              className="rounded-3xl border border-white/[0.08] bg-[#121212] p-7 md:p-8 flex flex-col"
+            >
+              <div className="flex items-center gap-3 mb-2">
+                <MessageCircle className="w-5 h-5 text-emerald-400" />
+                <h3 className="font-display uppercase text-3xl">Direct Message</h3>
+              </div>
+              <p className="text-muted text-sm mb-2">
+                Reach out on WhatsApp for quick replies or project discussions.
+              </p>
+              <p className="font-mono text-lg mb-6">+91 90809 49422</p>
+              <div className="mt-auto">
+                <RingButton href={getWhatsAppUrl()} external>
                   <MessageCircle className="w-4 h-4" />
-                  Chat Now
-                </MagneticButton>
-              </SpotlightCard>
+                  Chat on WhatsApp
+                </RingButton>
+              </div>
             </motion.div>
 
-            {/* Social Card */}
-            <motion.div variants={fadeInUp}>
-              <SpotlightCard className="p-8 h-full group" spotlightColor="rgba(59, 130, 246, 0.06)">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="p-2.5 rounded-xl bg-blue-500/10 border border-blue-500/20 group-hover:border-blue-500/40 transition-colors">
-                    <ExternalLink className="w-5 h-5 text-blue-400" />
-                  </div>
-                  <h3
-                    className="text-lg font-bold"
-                    style={{ fontFamily: "var(--font-space-grotesk)" }}
-                  >
-                    Connect
-                  </h3>
-                </div>
-
-                <p className="text-muted text-sm mb-6">
-                  Find me on social platforms
-                </p>
-
-                <div className="flex gap-3">
+            {/* Social */}
+            <motion.div
+              variants={fadeInUp}
+              className="rounded-3xl border border-white/[0.08] bg-[#121212] p-7 md:p-8"
+            >
+              <div className="flex items-center gap-3 mb-2">
+                <Share2 className="w-5 h-5 text-[#3c97ff]" />
+                <h3 className="font-display uppercase text-3xl">Social Media</h3>
+              </div>
+              <p className="text-muted text-sm mb-6">
+                Connect with me to follow my latest projects and tech explorations.
+              </p>
+              <div className="flex flex-col gap-3">
+                {[
+                  { href: "https://github.com/vimalraj1112", label: "GitHub", sub: "@vimalraj1112", icon: <GithubIcon className="w-5 h-5" /> },
+                  { href: "https://linkedin.com", label: "LinkedIn", sub: "Let's connect", icon: <LinkedinIcon className="w-5 h-5" /> },
+                ].map((s) => (
                   <a
-                    href="https://github.com/vimalraj1112"
+                    key={s.label}
+                    href={s.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-3 rounded-xl border border-white/[0.06] text-muted hover:text-white hover:border-white/[0.12] hover:bg-white/[0.04] transition-all duration-300"
-                    aria-label="GitHub"
+                    className="group flex items-center justify-between p-4 rounded-2xl border border-white/[0.07] hover:border-[#ff3535]/50 hover:bg-white/[0.03] transition-colors"
                   >
-                    <GithubIcon className="w-5 h-5" />
+                    <span className="flex items-center gap-3">
+                      {s.icon}
+                      <span>
+                        <span className="block text-sm font-semibold">{s.label}</span>
+                        <span className="block text-xs text-muted">{s.sub}</span>
+                      </span>
+                    </span>
+                    <ArrowUpRight className="w-4 h-4 text-muted group-hover:text-[#ff3535] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition" />
                   </a>
-                  <a
-                    href="https://linkedin.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-3 rounded-xl border border-white/[0.06] text-muted hover:text-white hover:border-white/[0.12] hover:bg-white/[0.04] transition-all duration-300"
-                    aria-label="LinkedIn"
-                  >
-                    <LinkedinIcon className="w-5 h-5" />
-                  </a>
-                </div>
-              </SpotlightCard>
+                ))}
+              </div>
             </motion.div>
           </div>
-        </motion.div>
-
-        {/* Large WhatsApp CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
-          <a
-            href={getWhatsAppUrl()}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="block text-center p-8 rounded-2xl border border-emerald-500/20 bg-emerald-500/[0.04] hover:bg-emerald-500/[0.08] transition-all duration-500 group"
-          >
-            <MessageCircle className="w-8 h-8 text-emerald-400 mx-auto mb-3 group-hover:scale-110 transition-transform" />
-            <p
-              className="text-xl font-bold mb-1"
-              style={{ fontFamily: "var(--font-space-grotesk)" }}
-            >
-              Start a Conversation
-            </p>
-            <p className="text-sm text-muted">
-              Open WhatsApp and send a message
-            </p>
-          </a>
         </motion.div>
       </div>
     </section>
